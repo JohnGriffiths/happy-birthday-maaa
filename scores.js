@@ -1,4 +1,4 @@
-// Leaderboard storage. Uses a shared JSON document when GAME.scores.url is set,
+// Leaderboard storage. Uses a shared Firebase database when GAME.scores.url is set,
 // and always keeps a copy on this device so the game works offline.
 window.SCORES = (() => {
   const url = window.GAME?.scores?.url || "";
@@ -20,11 +20,15 @@ window.SCORES = (() => {
   const local = () => { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch { return []; } };
   const saveLocal = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} };
 
+  // Firebase Realtime Database REST API: each score is its own record under /scores,
+  // so two people finishing at the same moment can't overwrite each other.
+  const endpoint = `${url.replace(/\/+$/, "")}/scores.json`;
+
   async function remote() {
-    const r = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" });
+    const r = await fetch(endpoint, { cache: "no-store" });
     if (!r.ok) throw new Error(`scores GET ${r.status}`);
     const j = await r.json();
-    return clean(j.scores);
+    return clean(j ? Object.values(j) : []);
   }
 
   // Returns { list, shared }: shared is false when only this device's scores were available.
@@ -40,17 +44,13 @@ window.SCORES = (() => {
   }
 
   async function submit(entry) {
-    saveLocal(merge(local(), clean([entry])));
+    const [e] = clean([entry]);
+    saveLocal(merge(local(), [e]));
     if (!url) return { list: local(), shared: false };
     try {
-      // Read the latest list first so two people playing at once don't wipe each other out
-      const list = merge(await remote(), local());
-      const r = await fetch(url, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ scores: list }),
-      });
-      if (!r.ok) throw new Error(`scores PUT ${r.status}`);
+      const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(e) });
+      if (!r.ok) throw new Error(`scores POST ${r.status}`);
+      const list = merge(await remote(), [e]);
       saveLocal(list);
       return { list, shared: true };
     } catch {

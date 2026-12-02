@@ -61,7 +61,7 @@ window.GAME = {
   // Shouted as the score climbs
   shouts: ["NICE!", "WOW!", "UNSTOPPABLE!", "LEGENDARY!", "BIRTHDAY GOD MODE!", "SOMEONE CALL THE NEWS!"],
 
-  // Shared family leaderboard. `url` is a JSON document that supports GET and PUT.
+  // Shared family leaderboard: the address of a Firebase Realtime Database.
   // Leave it empty and scores are saved on this device only.
-  scores: { url: "" },
+  scores: { url: "https://bdaygame-scores-default-rtdb.firebaseio.com" },
 };
