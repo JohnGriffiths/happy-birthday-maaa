@@ -8,7 +8,9 @@
 //   emoji   what it looks like (or use  img: "items/slug.png"  for a picture)
 //   size    optional scale, 1 = normal
 //   sound   what plays when it's caught: a name from the SOUNDS list in game.js
-//   say     optional speech when caught: { lang, words: [...] } (one picked at random)
+//           ("none" for silence, e.g. when the item speaks instead)
+//   say     optional speech when caught: { lang, words: [...] } (one picked at random);
+//           add voice: "female" or "male" to prefer that kind of voice
 window.GAME = {
   title: "Love It or Dodge It",
   roundSeconds: 60,
@@ -27,7 +29,8 @@ window.GAME = {
     { id: "photodump", label: "GriffArt Photo Dump", emoji: "🖼️", sound: "photodump" },
     { id: "escape", label: "Weekend Escape", emoji: "🧳", sound: "vroom" },
     { id: "book", label: "Good Book", emoji: "📖", sound: "page" },
-    { id: "maltesers", label: "Bag of Maltesers", emoji: "🍫", sound: "rattle" },
+    { id: "maltesers", label: "Bag of Maltesers", emoji: "🍫", sound: "none",
+      say: { lang: "en-GB", voice: "female", rate: 0.95, pitch: 1.2, words: ["Yummy!"] } },
 
     // ---- divisive things ----
     { id: "ukejazz", label: "Ukulele Jazz", emoji: "🪕", sound: "uke" },

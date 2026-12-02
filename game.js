@@ -83,17 +83,30 @@
     blip: () => note(700, 0, 0.1, { type: "sine" }),
   };
 
+  // Known female voice names across Chrome, Safari/iOS, Edge/Windows and Android
+  const FEMALE = /female|woman|serena|kate|martha|stephanie|fiona|moira|tessa|karen|samantha|victoria|libby|sonia|maisie|hazel|susan|mia|emma|amy|zira|aria|jenny|natasha|clara|catherine|google uk english female|en-gb-x-gba|en-gb-x-gbc|en-gb-x-gbg/i;
+  const MALE = /male|daniel|arthur|oliver|george|ryan|thomas|guy|david|mark|james|rishi|en-gb-x-gbb|en-gb-x-gbd|en-gb-x-rjs/i;
+  function pickVoice(lang, gender) {
+    const vs = speechSynthesis.getVoices();
+    const L = (v) => (v.lang || "").replace("_", "-").toLowerCase();
+    const exact = vs.filter((v) => L(v) === lang.toLowerCase());
+    const sameLang = vs.filter((v) => L(v).startsWith(lang.slice(0, 2).toLowerCase()));
+    const fits = (v) => gender === "female" ? FEMALE.test(v.name) && !/\bmale\b/i.test(v.name.replace(/female/i, ""))
+      : gender === "male" ? MALE.test(v.name) && !/female/i.test(v.name) : true;
+    return exact.find(fits) || sameLang.find(fits) || exact[0] || sameLang[0] || null;
+  }
   function speak(say) {
     if (!say || !window.speechSynthesis) return null;
     const words = say.words[(Math.random() * say.words.length) | 0];
     try {
       const u = new SpeechSynthesisUtterance(words);
       u.lang = say.lang || "en-GB";
-      u.rate = 1.15;
-      u.pitch = 1.1;
-      u.volume = 1;
-      const v = speechSynthesis.getVoices().find((x) => x.lang?.replace("_", "-").startsWith(u.lang.slice(0, 2)));
+      const v = pickVoice(u.lang, say.voice);
       if (v) u.voice = v;
+      u.rate = say.rate || 1.15;
+      // If no female voice was found, nudge the pitch up so it still sounds less like a man
+      u.pitch = Math.min(2, (say.pitch || 1.1) + (say.voice === "female" && !(v && FEMALE.test(v.name)) ? 0.4 : 0));
+      u.volume = 1;
       speechSynthesis.cancel();
       speechSynthesis.speak(u);
     } catch {}
@@ -168,7 +181,7 @@
     const py = H - 50;
     score += pts;
     tally[base.id] = (tally[base.id] || 0) + 1;
-    (SOUNDS[base.sound] || SOUNDS.blip)();
+    if (base.sound !== "none") (SOUNDS[base.sound] || SOUNDS.blip)();
     const said = speak(base.say);
     if (pts < 0) {
       shake = 0.3;
