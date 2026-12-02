@@ -62,6 +62,11 @@
     photodump: () => { for (let i = 0; i < 4; i++) noise(0.045, 0.22, { type: "highpass", freq: 2500, t0: i * 0.085 }); note(1319, 0.36, 0.3, { type: "sine", vol: 0.1 }); },
     vroom: () => { noise(0.5, 0.2, { type: "bandpass", freq: 300, sweepTo: 2500, q: 2 }); note(440, 0.3, 0.1, { type: "square", vol: 0.06 }); note(440, 0.45, 0.16, { type: "square", vol: 0.06 }); },
     page: () => noise(0.22, 0.2, { type: "highpass", freq: 3000, sweepTo: 6000 }),
+    // A shaken bag of chocolate balls: a crinkle, then a quick rattle
+    rattle: () => {
+      noise(0.12, 0.18, { type: "highpass", freq: 4000 });
+      for (let i = 0; i < 9; i++) note(1400 + Math.random() * 900, 0.08 + i * 0.035 + Math.random() * 0.015, 0.03, { type: "sine", vol: 0.07 });
+    },
     // Two jazzy ukulele chords: Cmaj7 then A7 (strings G C E A)
     uke: () => { strum([392, 261.6, 329.6, 493.9], 0); strum([392, 277.2, 329.6, 440], 0.22); },
     clapper: () => { noise(0.04, 0.45, { type: "bandpass", freq: 1800, q: 1.5 }); note(180, 0, 0.05, { type: "square", vol: 0.12 }); },

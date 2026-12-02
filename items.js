@@ -27,6 +27,7 @@ window.GAME = {
     { id: "photodump", label: "GriffArt Photo Dump", emoji: "🖼️", sound: "photodump" },
     { id: "escape", label: "Weekend Escape", emoji: "🧳", sound: "vroom" },
     { id: "book", label: "Good Book", emoji: "📖", sound: "page" },
+    { id: "maltesers", label: "Bag of Maltesers", emoji: "🍫", sound: "rattle" },
 
     // ---- divisive things ----
     { id: "ukejazz", label: "Ukulele Jazz", emoji: "🪕", sound: "uke" },

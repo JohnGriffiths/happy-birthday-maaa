@@ -35,6 +35,7 @@ Scores are saved to a shared family leaderboard, so everyone sees the same top s
 | GriffArt Photo Dump | +5 | +3 | +3 | 6 |
 | Weekend Escape | +5 | +4 | +4 | 5 |
 | Good Book | +3 | +3 | +2 | 7 |
+| Bag of Maltesers | +5 | 0 | 0 | 6 |
 | Ukulele Jazz | -4 | +5 | 0 | 7 |
 | Japanese Film Directors | -3 | -3 | 0 | 6 |
 | Big Dogs | -4 | -4 | 0 | 6 |
