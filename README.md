@@ -38,7 +38,7 @@ Scores are saved to a shared family leaderboard, so everyone sees the same top s
 | Bag of Maltesers | +5 | 0 | 0 | 6 |
 | Ukulele Jazz | -4 | +5 | 0 | 7 |
 | Japanese Film Directors | -1 | -1 | +4 | 6 |
-| Big Dogs | -4 | -4 | 0 | 6 |
+| Big Dogs | -4 | 0 | 0 | 6 |
 | Phone Camera | -2 | -2 | 0 | 6 |
 | Garden Slugs | 0 | -4 | 0 | 7 |
 | Existentialist Philosopher | -1 | +4 | -1 | 5 |
