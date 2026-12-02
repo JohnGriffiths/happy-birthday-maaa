@@ -229,7 +229,7 @@
       cx.fillText(who.emoji, player.x, H - 82);
       cx.font = "700 12px Fraunces, serif";
       cx.fillStyle = "#3a2230";
-      cx.fillText(who.name.toUpperCase(), player.x, H - 13);
+      cx.fillText(player.label, Math.max(40, Math.min(W - 40, player.x)), H - 13);
     }
     for (const p of pops || []) {
       cx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
@@ -277,7 +277,8 @@
   function start() {
     if (!who) return;
     resize();
-    player = { x: W / 2, tx: W / 2, w: 70 };
+    nameInput.blur();
+    player = { x: W / 2, tx: W / 2, w: 70, label: playerName().toUpperCase() };
     items = [];
     pops = [];
     tally = {};
@@ -293,6 +294,20 @@
     running = true;
     last = performance.now();
     raf = requestAnimationFrame(loop);
+  }
+
+  /* ---------------- Player name ---------------- */
+  const nameInput = $("#game-name");
+  try { nameInput.value = localStorage.getItem("cc3000-name") || ""; } catch {}
+  const playerName = () => nameInput.value.trim().slice(0, 14) || who?.name || "";
+  nameInput.addEventListener("input", () => {
+    try { localStorage.setItem("cc3000-name", nameInput.value.trim()); } catch {}
+    updateStart();
+  });
+  nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { nameInput.blur(); start(); } });
+  function updateStart() {
+    startBtn.disabled = !who;
+    startBtn.textContent = who ? `Play as ${who.name}` : "Pick a player";
   }
 
   /* ---------------- Character select ---------------- */
@@ -316,8 +331,7 @@
       line("Catch", pool.filter((i) => i.points[c.id] > 0)),
       line("Dodge", pool.filter((i) => i.points[c.id] < 0)),
     );
-    startBtn.disabled = false;
-    startBtn.textContent = `Play as ${c.name}`;
+    updateStart();
     SOUNDS.blip();
   }
   for (const c of chars) {
@@ -358,7 +372,9 @@
       const li = document.createElement("li");
       const c = charOf(e.c);
       const rank = list.indexOf(e) + 1;
-      li.textContent = `${rank}. ${c.emoji} ${c.name}`;
+      const label = document.createElement("span");
+      label.textContent = `${rank}. ${c.emoji} ${e.n && e.n.toLowerCase() !== c.name.toLowerCase() ? `${e.n} (${c.name})` : c.name}`;
+      li.appendChild(label);
       const s = document.createElement("b");
       s.textContent = `${e.s}`.replace("-", "−");
       li.appendChild(s);
@@ -375,9 +391,9 @@
     draw();
     const rank = RANKS.filter(([s]) => score >= s).pop()[1];
     $("#game-score").textContent = `${score} points!`.replace("-", "−");
-    $("#game-rank").textContent = `${who.emoji} ${who.name}: ${rank}`;
+    $("#game-rank").textContent = `${who.emoji} ${playerName()}: ${rank}`;
     overScreen.hidden = false;
-    const entry = { c: who.id, s: score, t: Date.now() };
+    const entry = { c: who.id, s: score, t: Date.now(), n: playerName() };
     const before = S.load ? (await S.load()).list : [];
     renderBoard([...before, entry].sort((a, b) => b.s - a.s), entry, false);
     const { list, shared } = await S.submit(entry);

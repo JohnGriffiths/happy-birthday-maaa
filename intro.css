@@ -169,3 +169,9 @@
 .game-board li { display: flex; justify-content: space-between; padding: 0.25rem 0.7rem; border-radius: 8px; }
 .game-board li.me { background: #fff; box-shadow: 0 0 0 2px var(--accent); }
 .ott-links[hidden] { display: none; }
+.game-name {
+  width: min(100%, 268px); padding: 0.6rem 0.9rem; border-radius: 14px; border: 2px solid #f3c0d0; background: #fff;
+  font: inherit; font-size: 1.05rem; font-weight: 700; text-align: center; color: var(--ink);
+}
+.game-name:focus { outline: none; border-color: var(--accent); }
+.game-board li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 0.6rem; }
