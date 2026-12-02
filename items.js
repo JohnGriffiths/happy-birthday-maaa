@@ -35,7 +35,7 @@ window.GAME = {
     // ---- divisive things ----
     { id: "ukejazz", label: "Ukulele Jazz", emoji: "🪕", sound: "uke" },
     { id: "directors", label: "Japanese Film Directors", emoji: "🎬", sound: "clapper",
-      say: { lang: "ja-JP", words: ["カット！", "アクション！", "よーい、スタート！"] } },
+      say: { lang: "ja-JP", voice: "male", pitch: 0.9, words: ["カット！", "アクション！", "よーい、スタート！"] } },
     { id: "bigdogs", label: "Big Dogs", emoji: "🐕", size: 1.6, sound: "woof" },
     { id: "phonecam", label: "Phone Camera", emoji: "🤳", sound: "shutter" },
 

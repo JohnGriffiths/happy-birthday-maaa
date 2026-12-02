@@ -83,9 +83,9 @@
     blip: () => note(700, 0, 0.1, { type: "sine" }),
   };
 
-  // Known female voice names across Chrome, Safari/iOS, Edge/Windows and Android
-  const FEMALE = /female|woman|serena|kate|martha|stephanie|fiona|moira|tessa|karen|samantha|victoria|libby|sonia|maisie|hazel|susan|mia|emma|amy|zira|aria|jenny|natasha|clara|catherine|google uk english female|en-gb-x-gba|en-gb-x-gbc|en-gb-x-gbg/i;
-  const MALE = /male|daniel|arthur|oliver|george|ryan|thomas|guy|david|mark|james|rishi|en-gb-x-gbb|en-gb-x-gbd|en-gb-x-rjs/i;
+  // Known female/male voice names (English and Japanese) across Chrome, Safari/iOS, Edge/Windows and Android
+  const FEMALE = /female|woman|serena|kate|martha|stephanie|fiona|moira|tessa|karen|samantha|victoria|libby|sonia|maisie|hazel|susan|mia|emma|amy|zira|aria|jenny|natasha|clara|catherine|google uk english female|en-gb-x-gba|en-gb-x-gbc|en-gb-x-gbg|kyoko|o-ren|haruka|ayumi|nanami|google 日本語|ja-jp-x-htm|ja-jp-x-jab/i;
+  const MALE = /male|daniel|arthur|oliver|george|ryan|thomas|guy|david|mark|james|rishi|en-gb-x-gbb|en-gb-x-gbd|en-gb-x-rjs|otoya|hattori|ichiro|keita|ja-jp-x-jac|ja-jp-x-jad/i;
   function pickVoice(lang, gender) {
     const vs = speechSynthesis.getVoices();
     const L = (v) => (v.lang || "").replace("_", "-").toLowerCase();
@@ -105,7 +105,9 @@
       if (v) u.voice = v;
       u.rate = say.rate || 1.15;
       // If no female voice was found, nudge the pitch up so it still sounds less like a man
-      u.pitch = Math.min(2, (say.pitch || 1.1) + (say.voice === "female" && !(v && FEMALE.test(v.name)) ? 0.4 : 0));
+      // If the wanted kind of voice isn't on this device, shift the pitch towards it
+      const missing = say.voice && !(v && (say.voice === "female" ? FEMALE : MALE).test(v.name));
+      u.pitch = Math.max(0.1, Math.min(2, (say.pitch || 1.1) + (missing ? (say.voice === "female" ? 0.4 : -0.45) : 0)));
       u.volume = 1;
       speechSynthesis.cancel();
       speechSynthesis.speak(u);
