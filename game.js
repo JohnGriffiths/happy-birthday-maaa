@@ -84,8 +84,8 @@
   };
 
   // Known female/male voice names (English and Japanese) across Chrome, Safari/iOS, Edge/Windows and Android
-  const FEMALE = /female|woman|serena|kate|martha|stephanie|fiona|moira|tessa|karen|samantha|victoria|libby|sonia|maisie|hazel|susan|mia|emma|amy|zira|aria|jenny|natasha|clara|catherine|google uk english female|en-gb-x-gba|en-gb-x-gbc|en-gb-x-gbg|kyoko|o-ren|haruka|ayumi|nanami|google 日本語|ja-jp-x-htm|ja-jp-x-jab/i;
-  const MALE = /male|daniel|arthur|oliver|george|ryan|thomas|guy|david|mark|james|rishi|en-gb-x-gbb|en-gb-x-gbd|en-gb-x-rjs|otoya|hattori|ichiro|keita|ja-jp-x-jac|ja-jp-x-jad/i;
+  const FEMALE = /female|woman|serena|kate|martha|stephanie|fiona|moira|tessa|karen|samantha|victoria|libby|sonia|maisie|hazel|susan|mia|emma|amy|zira|aria|jenny|natasha|clara|catherine|google uk english female|en-gb-x-gba|en-gb-x-gbc|en-gb-x-gbg|kyoko|o-ren|haruka|ayumi|nanami|google 日本語|ja-jp-x-htm|ja-jp-x-jab|amélie|amelie|audrey|aurélie|aurelie|marie|julie|hortense|denise|eloise|google français|fr-fr-x-fra|fr-fr-x-frc/i;
+  const MALE = /male|daniel|arthur|oliver|george|ryan|thomas|guy|david|mark|james|rishi|en-gb-x-gbb|en-gb-x-gbd|en-gb-x-rjs|otoya|hattori|ichiro|keita|ja-jp-x-jac|ja-jp-x-jad|jacques|paul|henri|claude|fr-fr-x-frb|fr-fr-x-frd|fr-fr-x-vlf/i;
   function pickVoice(lang, gender) {
     const vs = speechSynthesis.getVoices();
     const L = (v) => (v.lang || "").replace("_", "-").toLowerCase();

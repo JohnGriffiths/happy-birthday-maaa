@@ -41,7 +41,7 @@ Scores are saved to a shared family leaderboard, so everyone sees the same top s
 | Big Dogs | -4 | -4 | 0 | 6 |
 | Phone Camera | -2 | -2 | 0 | 6 |
 | Garden Slugs | 0 | -4 | 0 | 7 |
-| Existentialist Philosopher | 0 | -3 | 0 | 5 |
+| Existentialist Philosopher | -1 | +4 | -1 | 5 |
 | Before Noon | 0 | 0 | -5 | 9 |
 | Hairbrush | 0 | 0 | -3 | 8 |
 <!-- item-values:end -->

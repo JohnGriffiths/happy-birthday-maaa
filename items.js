@@ -38,11 +38,11 @@ window.GAME = {
       say: { lang: "ja-JP", voice: "male", pitch: 0.9, words: ["カット！", "アクション！", "よーい、スタート！"] } },
     { id: "bigdogs", label: "Big Dogs", emoji: "🐕", size: 1.6, sound: "woof" },
     { id: "phonecam", label: "Phone Camera", emoji: "🤳", sound: "shutter" },
+    { id: "existentialist", label: "Existentialist Philosopher", emoji: "🧐", sound: "doom",
+      say: { lang: "fr-FR", voice: "male", pitch: 0.9, words: ["L'enfer, c'est les autres !", "À quoi bon ?", "L'existence précède l'essence.", "Sacré bleu !"] } },
 
     // ---- Paaa's nemeses ----
     { id: "slugs", label: "Garden Slugs", emoji: "🐌", sound: "squelch" },
-    { id: "existentialist", label: "Existentialist Philosopher", emoji: "🧐", sound: "doom",
-      say: { lang: "fr-FR", words: ["L'enfer, c'est les autres !", "À quoi bon ?", "L'existence précède l'essence.", "Sacré bleu !"] } },
 
     // ---- Braaa's nemeses ----
     { id: "beforenoon", label: "Before Noon", emoji: "⏰", sound: "alarm" },
