@@ -1,5 +1,5 @@
 // Cake Catcher 3000: pick a character, catch what they love, dodge what they don't.
-// All characters, items and points live in items.js.
+// Characters and items live in items.js; their points and frequencies come from the table in README.md.
 (() => {
   const C = window.CARD || {};
   const G = window.GAME || {};
@@ -249,9 +249,6 @@
         cx.shadowBlur = 0;
         cx.drawImage(head, -r, -r, r * 2, r * 2);
         cx.restore();
-      } else {
-        cx.font = `26px ${EMOJI_FONT}`;
-        cx.fillText(who.emoji, player.x, H - 82);
       }
       cx.font = "700 12px Fraunces, serif";
       cx.fillStyle = "#3a2230";
@@ -301,7 +298,7 @@
   }
 
   function start() {
-    if (!who) return;
+    if (!who || !valuesReady || !pool.length) return;
     const wrap = $("#game-wrap");
     const firstShow = wrap.hidden;
     selectScreen.hidden = true;
@@ -336,7 +333,7 @@
   });
   nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { nameInput.blur(); start(); } });
   function updateStart() {
-    startBtn.disabled = !who;
+    startBtn.disabled = !who || !valuesReady;
     startBtn.textContent = who ? `Play as ${who.name}` : "Pick a player";
   }
 
@@ -378,10 +375,28 @@
     }
     table.replaceChildren(thead, tbody);
   }
-  buildTable();
+  // The numbers come from the item values table in README.md
+  let valuesReady = false;
+  async function loadValues() {
+    try {
+      const r = await fetch("README.md", { cache: "no-cache" });
+      if (!r.ok) throw new Error(`README.md ${r.status}`);
+      const { values, errors } = window.parseValues(await r.text(), allItems, chars);
+      if (errors.length) throw new Error(errors.join(" "));
+      for (const it of allItems) Object.assign(it, values[it.id]);
+      valuesReady = true;
+      buildTable();
+      if (who) choose(who);
+    } catch (e) {
+      console.error("Item values:", e);
+      table.replaceChildren(mk("caption", "game-error", "Couldn't load the item values table from the README, so the game can't start. " + e.message));
+    }
+    updateStart();
+  }
+  loadValues();
   function choose(c) {
     who = c;
-    pool = allItems.filter((i) => i.points?.[c.id]);
+    pool = allItems.filter((i) => i.points?.[c.id] && i.freq > 0);
     poolWeight = pool.reduce((s, i) => s + i.freq, 0);
     charWrap.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.id === c.id));
     table.querySelectorAll("[data-c]").forEach((el) => el.classList.toggle("on", el.dataset.c === c.id));
@@ -397,9 +412,8 @@
       const im = new Image();
       im.src = c.img;
       im.alt = "";
-      im.onerror = () => { b.firstChild.textContent = c.emoji; };
       b.firstChild.appendChild(im);
-    } else b.firstChild.textContent = c.emoji;
+    }
     b.lastChild.textContent = c.name;
     b.addEventListener("click", () => choose(c));
     charWrap.appendChild(b);
@@ -423,7 +437,14 @@
     [120, "Supreme Birthday Overlord"],
     [160, "A Literal Legend"],
   ];
-  const charOf = (id) => chars.find((c) => c.id === id) || { emoji: "❓", name: id };
+  const charOf = (id) => chars.find((c) => c.id === id) || { name: id };
+  // Small round caricature head, for the leaderboard and game-over line
+  const face = (c) => {
+    const im = mk("img", "game-face");
+    if (c.img) im.src = c.img;
+    im.alt = "";
+    return im;
+  };
 
   function renderBoard(list, mine, shared) {
     const ol = $("#game-board");
@@ -435,7 +456,7 @@
       const c = charOf(e.c);
       const rank = list.indexOf(e) + 1;
       const label = document.createElement("span");
-      label.textContent = `${rank}. ${c.emoji} ${e.n && e.n.toLowerCase() !== c.name.toLowerCase() ? `${e.n} (${c.name})` : c.name}`;
+      label.append(`${rank}.`, face(c), e.n && e.n.toLowerCase() !== c.name.toLowerCase() ? `${e.n} (${c.name})` : c.name);
       li.appendChild(label);
       const s = document.createElement("b");
       s.textContent = `${e.s}`.replace("-", "−");
@@ -453,7 +474,7 @@
     draw();
     const rank = RANKS.filter(([s]) => score >= s).pop()[1];
     $("#game-score").textContent = `${score} points!`.replace("-", "−");
-    $("#game-rank").textContent = `${who.emoji} ${playerName()}: ${rank}`;
+    $("#game-rank").replaceChildren(face(who), `${playerName()}: ${rank}`);
     overScreen.hidden = false;
     const entry = { c: who.id, s: score, t: Date.now(), n: playerName() };
     const before = S.load ? (await S.load()).list : [];
@@ -465,7 +486,7 @@
       const r = cvs.getBoundingClientRect();
       B.confetti(160, r.left + W / 2, r.top + H / 2);
       B.sparkle();
-      $("#game-rank").textContent += " 🏆 TOP SCORE!";
+      $("#game-rank").append(" 🏆 TOP SCORE!");
     }
   }
 
