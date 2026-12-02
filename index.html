@@ -72,31 +72,22 @@
       </div>
     </section>
 
-    <!-- 5. Reasons -->
-    <section class="panel reasons-panel">
-      <h2>Some reasons you're the best</h2>
-      <p class="muted">Tap the present. Keep tapping.</p>
-      <button class="gift" id="gift" aria-label="Open a present">
-        <span class="gift-lid"><span class="bow"></span></span>
-        <span class="gift-box"></span>
-      </button>
-      <div class="reason-card" id="reason" aria-live="polite"></div>
-      <p class="count" id="reason-count"></p>
-    </section>
-
     <!-- 5½. Game -->
     <section class="panel game-panel" id="play">
-      <h2 id="game-title">Cake Catcher 3000</h2>
-      <p class="muted" id="game-sub">Pick a player, catch what they love, dodge what they don't. Drag, tap or use the arrow keys.</p>
-      <div class="game-wrap" id="game-wrap">
+      <h2 id="game-title">Love It or Dodge It</h2>
+      <p class="muted" id="game-sub">Everyone in this family loves (and loathes) different things. Pick a player, catch what they love, dodge what they don't.</p>
+      <div class="game-select" id="game-select">
+        <p class="game-step">1. Who's playing?</p>
+        <div class="game-chars" id="game-chars"></div>
+        <p class="game-step">2. Your name</p>
+        <input class="game-name" id="game-name" type="text" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="given-name" enterkeyhint="go" />
+        <p class="game-step">3. Know your stuff</p>
+        <div class="game-table-wrap"><table class="game-table" id="game-table"></table></div>
+        <p class="game-hint">Points per catch. A dash means it doesn't fall for that player. 60 seconds per round. Drag, tap or use the arrow keys.</p>
+        <button class="btn" id="game-start" disabled>Pick a player</button>
+      </div>
+      <div class="game-wrap" id="game-wrap" hidden>
         <canvas id="game" aria-label="Catching game"></canvas>
-        <div class="game-overlay" id="game-select">
-          <p class="game-big">Who's playing?</p>
-          <div class="game-chars" id="game-chars"></div>
-          <input class="game-name" id="game-name" type="text" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="given-name" enterkeyhint="go" />
-          <div class="game-cheat" id="game-cheat"><p>Everyone likes (and loathes) different things.</p></div>
-          <button class="btn" id="game-start" disabled>Pick a player</button>
-        </div>
         <div class="game-overlay" id="game-over" hidden>
           <p class="game-big" id="game-score"></p>
           <p class="game-small" id="game-rank"></p>

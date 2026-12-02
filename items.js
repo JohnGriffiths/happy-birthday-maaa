@@ -9,7 +9,7 @@
 //   points  score change per character, from -5 to +5.
 //           0 means the item never falls for that character.
 window.GAME = {
-  title: "Cake Catcher 3000",
+  title: "Love It or Dodge It",
   roundSeconds: 60,
 
   characters: [

@@ -276,6 +276,11 @@
 
   function start() {
     if (!who) return;
+    const wrap = $("#game-wrap");
+    const firstShow = wrap.hidden;
+    selectScreen.hidden = true;
+    wrap.hidden = false;
+    if (firstShow) wrap.scrollIntoView({ block: "center", behavior: "smooth" });
     resize();
     nameInput.blur();
     player = { x: W / 2, tx: W / 2, w: 70, label: playerName().toUpperCase() };
@@ -289,7 +294,6 @@
     shoutIx = 0;
     shake = 0;
     actx().resume();
-    selectScreen.hidden = true;
     overScreen.hidden = true;
     running = true;
     last = performance.now();
@@ -312,25 +316,49 @@
 
   /* ---------------- Character select ---------------- */
   const charWrap = $("#game-chars");
-  const cheat = $("#game-cheat");
   const startBtn = $("#game-start");
-  const line = (label, list) => {
-    const p = document.createElement("p");
-    const b = document.createElement("b");
-    b.textContent = label;
-    p.append(b, " ", list.map((i) => i.emoji).join(" "));
-    p.title = list.map((i) => i.label).join(", ");
-    return p;
+  const table = $("#game-table");
+  const mk = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
   };
+  // Full list of items with each character's points; best-loved first
+  function buildTable() {
+    const head = mk("tr");
+    head.append(mk("th", null, "Item"));
+    for (const c of chars) {
+      const th = mk("th", "pt", c.name);
+      th.dataset.c = c.id;
+      head.append(th);
+    }
+    const thead = mk("thead");
+    thead.append(head);
+    const tbody = mk("tbody");
+    const total = (i) => chars.reduce((s, c) => s + (i.points?.[c.id] || 0), 0);
+    for (const it of [...allItems].sort((a, b) => total(b) - total(a))) {
+      const tr = mk("tr");
+      const td = mk("td", "item");
+      td.append(mk("span", "e", it.emoji), mk("span", null, it.label));
+      tr.append(td);
+      for (const c of chars) {
+        const v = it.points?.[c.id] || 0;
+        const cell = mk("td", `pt ${v > 0 ? "pos" : v < 0 ? "neg" : "nil"}`, v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "–");
+        cell.dataset.c = c.id;
+        tr.append(cell);
+      }
+      tbody.append(tr);
+    }
+    table.replaceChildren(thead, tbody);
+  }
+  buildTable();
   function choose(c) {
     who = c;
     pool = allItems.filter((i) => i.points?.[c.id]);
     poolWeight = pool.reduce((s, i) => s + i.freq, 0);
     charWrap.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.id === c.id));
-    cheat.replaceChildren(
-      line("Catch", pool.filter((i) => i.points[c.id] > 0)),
-      line("Dodge", pool.filter((i) => i.points[c.id] < 0)),
-    );
+    table.querySelectorAll("[data-c]").forEach((el) => el.classList.toggle("on", el.dataset.c === c.id));
     updateStart();
     SOUNDS.blip();
   }
@@ -348,7 +376,9 @@
   $("#game-again").addEventListener("click", start);
   $("#game-change").addEventListener("click", () => {
     overScreen.hidden = true;
+    $("#game-wrap").hidden = true;
     selectScreen.hidden = false;
+    $("#play").scrollIntoView({ block: "start", behavior: "smooth" });
   });
 
   /* ---------------- Game over + leaderboard ---------------- */

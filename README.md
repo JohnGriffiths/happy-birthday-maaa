@@ -10,13 +10,12 @@ A birthday card, but make it a website.
 1. An envelope that opens when you tap it
 2. A cake with candles to blow out (tap them, or actually blow into the microphone), then confetti and the birthday song
 3. A handwritten-style letter that types itself out
-4. A present that reveals "reasons you're the best" one at a time
-5. **Cake Catcher 3000**: a silly catching game (catch the good things, dodge the bad ones)
-6. An optional polaroid photo wall
+4. **Love It or Dodge It**: pick Maa, Paa or Braa, enter your name, and catch what that player loves while dodging what they don't. Scores go on a shared family leaderboard
+5. An optional polaroid photo wall
 
 ## Personalise it
 
-Everything is in **`config.js`**: her name, the sign-off, number of candles, the message, the reasons, the photos and the intro text.
+Everything is in **`config.js`**: her name, the sign-off, number of candles, the message, the photos and the intro text.
 
 The game lives in **`items.js`**: the three characters, every falling item (emoji or image, sound, how often it falls) and its points from -5 to +5 for each character. A 0 means that item never falls for that character. Scores are saved to a shared Firebase Realtime Database (address at the bottom of `items.js`), with a copy on each device.
 

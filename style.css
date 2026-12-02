@@ -193,35 +193,6 @@ h2 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 0 0 0.4rem; text-align: center
 .signoff { font-family: "Caveat", cursive; font-size: 2rem; text-align: right; margin: 0; opacity: 0; transition: opacity 1s; }
 .signoff.show { opacity: 1; }
 
-/* ---------- Reasons ---------- */
-.reasons-panel { text-align: center; }
-.gift { position: relative; width: 130px; height: 130px; border: 0; padding: 0; background: none; cursor: pointer; margin: 0 auto; display: block; }
-.gift-box {
-  position: absolute; bottom: 0; left: 10px; right: 10px; height: 80px; border-radius: 6px;
-  background: linear-gradient(90deg, transparent 42%, var(--accent2) 42% 58%, transparent 58%), var(--mint);
-}
-.gift-lid {
-  position: absolute; bottom: 74px; left: 0; right: 0; height: 26px; border-radius: 6px; z-index: 1;
-  background: linear-gradient(90deg, transparent 42%, var(--accent2) 42% 58%, transparent 58%), #34ad93;
-  transition: transform 0.3s cubic-bezier(.2,1.6,.4,1);
-}
-.bow { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); width: 50px; height: 26px; }
-.bow::before, .bow::after {
-  content: ""; position: absolute; top: 0; width: 24px; height: 24px; border: 6px solid var(--accent2); border-radius: 50% 50% 0 50%;
-}
-.bow::before { left: 0; transform: rotate(15deg); }
-.bow::after { right: 0; transform: rotate(75deg); }
-.gift:hover .gift-lid { transform: translateY(-4px) rotate(-3deg); }
-.gift.pop .gift-lid { animation: lidPop 0.6s ease; }
-.gift.done { opacity: 0.5; }
-
-.reason-card {
-  min-height: 5.5rem; margin: 1.8rem auto 0; max-width: 520px;
-  display: grid; place-items: center; font-size: clamp(1.2rem, 3.6vw, 1.6rem); font-weight: 700;
-}
-.reason-card span { display: block; background: #fff; padding: 1.2rem 1.5rem; border-radius: 18px; box-shadow: var(--shadow); animation: pop 0.5s cubic-bezier(.2,1.6,.4,1); }
-.count { color: var(--muted); margin: 1rem 0 0; font-size: 0.9rem; }
-
 /* ---------- Photos ---------- */
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.6rem; padding-top: 1rem; }
 .polaroid {

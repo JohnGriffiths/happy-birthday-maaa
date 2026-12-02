@@ -312,36 +312,6 @@
     step();
   }
 
-  /* ---------------- Reasons ---------------- */
-  const reasons = C.reasons || [];
-  let ri = 0;
-  const gift = $("#gift");
-  const updateCount = () => ($("#reason-count").textContent = reasons.length ? `${ri} of ${reasons.length}` : "");
-  updateCount();
-  gift.addEventListener("click", () => {
-    if (!reasons.length) return;
-    gift.classList.remove("pop");
-    void gift.offsetWidth;
-    gift.classList.add("pop");
-    const rect = gift.getBoundingClientRect();
-    if (ri >= reasons.length) {
-      $("#reason").innerHTML = "<span>…and about a million more. ♥</span>";
-      confetti(200, rect.left + rect.width / 2, rect.top);
-      sparkle();
-      gift.classList.add("done");
-      ri = 0;
-      $("#reason-count").textContent = "tap to start again";
-      return;
-    }
-    gift.classList.remove("done");
-    const span = document.createElement("span");
-    span.textContent = reasons[ri++];
-    $("#reason").replaceChildren(span);
-    updateCount();
-    confetti(40, rect.left + rect.width / 2, rect.top + 20);
-    tone(N.C5 * (1 + ri * 0.06), audio().currentTime, 0.3, { type: "sine", vol: 0.12 });
-  });
-
   /* ---------------- Photos ---------------- */
   const photos = C.photos || [];
   if (photos.length) {

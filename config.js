@@ -17,18 +17,6 @@ window.CARD = {
     "I hope this year is full of good food, good company and lots of reasons to smile.",
   ],
 
-  // Reasons you love her. One opens each time she taps the present.
-  reasons: [
-    "You always know exactly what to say.",
-    "Your cooking is still the best in the world.",
-    "You laugh at your own jokes before you finish telling them.",
-    "You taught me to be kind, even when it's hard.",
-    "You've never once missed a birthday, a phone call or a chance to worry about me.",
-    "You make every place feel like home.",
-    "You're tougher than anyone I know.",
-    "Out of everyone in the world, I got you. Lucky me.",
-  ],
-
   // Optional photos. Put image files in the /photos folder and list them here.
   // Leave the list empty to hide the section.
   photos: [
