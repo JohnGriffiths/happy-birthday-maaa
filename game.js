@@ -236,7 +236,7 @@
       const head = heads[who.id];
       if (head?.complete && head.naturalWidth) {
         // The player's head pops out of the basket and bobs as it moves
-        const r = 23, hx = player.x + Math.sin(t * 9) * 1.5, hy = H - 86 + Math.sin(t * 6) * 2.5;
+        const r = 27, hx = player.x + Math.sin(t * 9) * 1.5, hy = H - 90 + Math.sin(t * 6) * 2.5;
         cx.save();
         cx.translate(hx, hy);
         cx.rotate((player.tx - player.x) * 0.004);
