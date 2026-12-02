@@ -235,7 +235,7 @@
       const btn = el("button", "ott-continue", "Continue to your card ▸");
       btn.addEventListener("click", finish);
       stage.appendChild(btn);
-      document.getElementById("ott-skip").hidden = true;
+      document.querySelector(".ott-links").hidden = true;
     }, 3800);
   }
 
@@ -272,6 +272,17 @@
     ctx().resume();
     finish();
   });
+  document.getElementById("ott-game").addEventListener("click", () => {
+    ctx().resume();
+    finish();
+    B.goToGame();
+  });
+  // A link ending in #play opens straight on the game
+  if (location.hash === "#play") {
+    ott.remove();
+    B.goToGame();
+    return;
+  }
   addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.contains(ott)) finish(); });
 
   scene0();

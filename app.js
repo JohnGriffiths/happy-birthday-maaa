@@ -140,14 +140,25 @@
     setTimeout(() => {
       $("#intro").classList.add("leaving");
       setTimeout(() => {
-        $("#intro").remove();
-        $("#card").hidden = false;
+        showCard();
         scrollTo(0, 0);
         bigParty();
-        observePanels();
       }, 700);
     }, 1400);
   });
+  function showCard() {
+    if (!$("#card").hidden) return;
+    $("#intro")?.remove();
+    $("#card").hidden = false;
+    observePanels();
+  }
+  // Jump past the envelope straight to the game
+  function goToGame() {
+    showCard();
+    const panel = $(".game-panel");
+    panel.classList.add("seen");
+    requestAnimationFrame(() => panel.scrollIntoView({ block: "start" }));
+  }
 
   /* ---------------- Reveal on scroll ---------------- */
   function observePanels() {
@@ -355,7 +366,7 @@
   }
 
   /* ---------------- Shared helpers for intro.js / game.js ---------------- */
-  window.BDAY = { audio, tone, N, confetti, bigParty, sparkle, playSong, puff };
+  window.BDAY = { audio, tone, N, confetti, bigParty, sparkle, playSong, puff, goToGame };
 
   /* ---------------- Footer ---------------- */
   $("#party-btn").addEventListener("click", () => {

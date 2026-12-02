@@ -7,8 +7,8 @@
 }
 .ott.gone { opacity: 0; pointer-events: none; }
 .ott-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; }
+.ott-links { position: absolute; right: 12px; bottom: 12px; left: 12px; z-index: 20; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .ott-skip {
-  position: absolute; right: 12px; bottom: 12px; z-index: 20;
   background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3);
   border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer;
 }
@@ -168,3 +168,4 @@
 .game-board { list-style: none; margin: 0; padding: 0; width: min(100%, 260px); }
 .game-board li { display: flex; justify-content: space-between; padding: 0.25rem 0.7rem; border-radius: 8px; }
 .game-board li.me { background: #fff; box-shadow: 0 0 0 2px var(--accent); }
+.ott-links[hidden] { display: none; }

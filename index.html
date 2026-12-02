@@ -18,7 +18,10 @@
   <!-- 0. The extremely necessary cinematic intro -->
   <div id="ott" class="ott" role="dialog" aria-label="Intro">
     <div class="ott-stage" id="ott-stage"></div>
-    <button class="ott-skip" id="ott-skip">skip this masterpiece ⏭</button>
+    <div class="ott-links">
+      <button class="ott-skip" id="ott-game">🎮 skip to the game</button>
+      <button class="ott-skip" id="ott-skip">skip this masterpiece ⏭</button>
+    </div>
   </div>
 
   <!-- 1. Envelope intro -->
@@ -82,7 +85,7 @@
     </section>
 
     <!-- 5½. Game -->
-    <section class="panel game-panel">
+    <section class="panel game-panel" id="play">
       <h2 id="game-title">Cake Catcher 3000</h2>
       <p class="muted" id="game-sub">Pick a player, catch what they love, dodge what they don't. Drag, tap or use the arrow keys.</p>
       <div class="game-wrap" id="game-wrap">
