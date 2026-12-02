@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday!</title>
+  <meta name="description" content="A birthday card, but make it a website." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- 1. Envelope intro -->
+  <section id="intro" class="intro">
+    <p class="intro-hint">You've got mail ✉️</p>
+    <button class="envelope" id="envelope" aria-label="Open the envelope">
+      <span class="env-back"></span>
+      <span class="letter"><span class="letter-text">For <b class="js-name">you</b></span></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="seal">♥</span>
+    </button>
+    <p class="intro-sub">tap to open</p>
+  </section>
+
+  <main id="card" class="card" hidden>
+    <!-- 2. Headline -->
+    <header class="hero">
+      <p class="eyebrow">today is all about</p>
+      <h1 class="title"><span class="js-name">you</span><span class="bang">!</span></h1>
+      <p class="hero-sub">Happy Birthday 🎉</p>
+    </header>
+
+    <!-- 3. Cake -->
+    <section class="panel cake-panel">
+      <h2>Make a wish, then blow out the candles</h2>
+      <p class="muted" id="cake-hint">Tap each candle, or <button class="link" id="mic-btn">blow into your microphone</button> 🌬️</p>
+      <div class="cake-wrap">
+        <div class="cake" id="cake">
+          <div class="candles" id="candles"></div>
+          <div class="tier tier-top"><span class="icing"></span></div>
+          <div class="tier tier-bottom"><span class="icing"></span><span class="sprinkles"></span></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+      <p class="wish" id="wish" hidden>🎉 Your wish is on its way! 🎉</p>
+      <div class="row">
+        <button class="btn ghost" id="relight" hidden>Light them again</button>
+        <button class="btn ghost" id="song-btn">♫ Play the song</button>
+      </div>
+    </section>
+
+    <!-- 4. Message -->
+    <section class="panel letter-panel">
+      <div class="paper">
+        <div id="message" class="message" aria-live="polite"></div>
+        <p class="signoff" id="signoff"></p>
+      </div>
+    </section>
+
+    <!-- 5. Reasons -->
+    <section class="panel reasons-panel">
+      <h2>Some reasons you're the best</h2>
+      <p class="muted">Tap the present. Keep tapping.</p>
+      <button class="gift" id="gift" aria-label="Open a present">
+        <span class="gift-lid"><span class="bow"></span></span>
+        <span class="gift-box"></span>
+      </button>
+      <div class="reason-card" id="reason" aria-live="polite"></div>
+      <p class="count" id="reason-count"></p>
+    </section>
+
+    <!-- 6. Photos (hidden if none configured) -->
+    <section class="panel photos-panel" id="photos-panel" hidden>
+      <h2>Some favourite moments</h2>
+      <div class="photos" id="photos"></div>
+    </section>
+
+    <footer class="foot">
+      <p>Made with love (and a little bit of code) 💛</p>
+      <button class="btn" id="party-btn">One more round of confetti</button>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
