@@ -4,10 +4,11 @@ window.SCORES = (() => {
   const url = window.GAME?.scores?.url || "";
   const KEY = "cc3000-scores";
   const MAX = 100;
+  const since = Date.parse(window.GAME?.scores?.resetAt || "") || 0;
 
   const clean = (list) =>
     (Array.isArray(list) ? list : [])
-      .filter((e) => e && typeof e.c === "string" && Number.isFinite(e.s) && Number.isFinite(e.t))
+      .filter((e) => e && typeof e.c === "string" && Number.isFinite(e.s) && Number.isFinite(e.t) && e.t >= since)
       .map((e) => {
         const o = { c: e.c.slice(0, 12), s: Math.round(e.s), t: e.t };
         if (typeof e.n === "string" && e.n.trim()) o.n = e.n.trim().slice(0, 14);
@@ -39,7 +40,7 @@ window.SCORES = (() => {
   async function load() {
     if (!url) return { list: local(), shared: false };
     try {
-      const list = merge(await remote(), local());
+      const list = merge(await remote(), []);
       saveLocal(list);
       return { list, shared: true };
     } catch {

@@ -77,7 +77,9 @@ photos: [
 
 Scores are stored in a Firebase Realtime Database (project `bdaygame-scores`). Each score records the player, the name typed in, the points and the time. The database rules let anyone add a score and read the list, but nobody can change or delete scores from the website.
 
-To clear the leaderboard, or remove a single score, open the [Firebase console](https://console.firebase.google.com/project/bdaygame-scores/database), go to the **Data** tab and delete `scores` or the entry inside it.
+**To reset the leaderboard**, set `resetAt` at the bottom of `items.js` to the current time (in UTC, for example `"2026-12-25T09:00:00Z"`). Scores saved before then are ignored everywhere, including any copies kept on people's devices.
+
+To delete scores for good, or remove a single score, open the [Firebase console](https://console.firebase.google.com/project/bdaygame-scores/database), go to the **Data** tab and delete `scores` or the entry inside it.
 
 If a device is offline, its scores are kept on that device only.
 

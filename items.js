@@ -50,5 +50,10 @@ window.GAME = {
 
   // Shared family leaderboard: the address of a Firebase Realtime Database.
   // Leave it empty and scores are saved on this device only.
-  scores: { url: "https://bdaygame-scores-default-rtdb.firebaseio.com" },
+  // resetAt: scores saved before this moment are ignored. Set it to the current time
+  // (UTC, like "2026-12-25T09:00:00Z") to start a fresh leaderboard.
+  scores: {
+    url: "https://bdaygame-scores-default-rtdb.firebaseio.com",
+    resetAt: "2026-12-02T08:45:06Z",
+  },
 };
