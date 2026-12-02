@@ -3,18 +3,17 @@ window.CARD = {
   // What you call her
   name: "Maaa",
 
-  // Who it's from (shown at the bottom of the message)
-  from: "All my love, J",
+  // Who it's from (shown at the bottom of the message; \n starts a new line)
+  from: "Much Love,\n#2, E & A xxx",
 
   // Number of candles on the cake (keep it under ~12 so it stays tappable)
   candles: 7,
 
   // The card message — one string per paragraph. Typed out like a letter.
   message: [
-    "Happy birthday!",
-    "A paper card felt too small for you, so I built you a whole website instead.",
-    "Thank you for everything: the patience, the laughter, the advice I ignored and then realised you were right about.",
-    "I hope this year is full of good food, good company and lots of reasons to smile.",
+    "Happy Birthday Maaa!",
+    "Something a bit different from the usual 123 greetings oddness this time\u00A0:)",
+    "Have yourself a wonderful day\u00A0<3",
   ],
 
   // Optional photos. Put image files in the /photos folder and list them here.
