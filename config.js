@@ -34,4 +34,54 @@ window.CARD = {
   photos: [
     // { src: "photos/beach-1994.jpg", caption: "Beach, 1994" },
   ],
+
+  // ---------- The ridiculous cinematic intro ----------
+  intro: {
+    trailer: [
+      "In a world…",
+      "…where birthdays happen only once a year…",
+      "…one legend…",
+      "…dares to get even more fabulous.",
+    ],
+    loading: [
+      "Calibrating confetti cannons",
+      "Inflating balloons (×10,000)",
+      "Consulting the council of aunties",
+      "Warming up the fog machine",
+      "Teaching the cake to sing",
+      "Negotiating with the fireworks union",
+      "Polishing the disco ball",
+      "Locating candles (all of them)",
+      "Bribing the weather",
+    ],
+    critics: [
+      "★★★★★ “Unbelievable.” — Everyone",
+      "★★★★★ “I cried twice.” — The Cake",
+      "★★★★★ “Birthday of the year.” — The Calendar",
+      "★★★★★ “Too much. Perfect.” — The Neighbours",
+    ],
+  },
+
+  // ---------- The game ----------
+  game: {
+    title: "Cake Catcher 3000",
+    player: "🧺",
+    // Good things: catch these
+    good: [
+      { emoji: "🍰", label: "CAKE", points: 10 },
+      { emoji: "☕", label: "TEA", points: 5 },
+      { emoji: "🌷", label: "FLOWERS", points: 5 },
+      { emoji: "🎁", label: "PRESENT", points: 15 },
+      { emoji: "💌", label: "A CALL FROM YOUR KID", points: 25 },
+    ],
+    // Bad things: catching one costs a heart
+    bad: [
+      { emoji: "🧾", label: "BILLS" },
+      { emoji: "🕷️", label: "SPIDER" },
+      { emoji: "⏰", label: "ALARM CLOCK" },
+      { emoji: "🧦", label: "LOST SOCK" },
+    ],
+    // Shouted at score milestones
+    shouts: ["NICE!", "WOW!", "UNSTOPPABLE!", "LEGENDARY!", "BIRTHDAY GOD MODE!", "SOMEONE CALL THE NEWS!"],
+  },
 };

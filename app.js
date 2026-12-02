@@ -354,6 +354,9 @@
     });
   }
 
+  /* ---------------- Shared helpers for intro.js / game.js ---------------- */
+  window.BDAY = { audio, tone, N, confetti, bigParty, sparkle, playSong, puff };
+
   /* ---------------- Footer ---------------- */
   $("#party-btn").addEventListener("click", () => {
     bigParty();
