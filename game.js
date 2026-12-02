@@ -456,7 +456,10 @@
       const c = charOf(e.c);
       const rank = list.indexOf(e) + 1;
       const label = document.createElement("span");
-      label.append(`${rank}.`, face(c), e.n && e.n.toLowerCase() !== c.name.toLowerCase() ? `${e.n} (${c.name})` : c.name);
+      const nm = mk("span", "game-board-name");
+      if (e.n && e.n.toLowerCase() !== c.name.toLowerCase()) nm.append(mk("span", null, e.n), mk("small", null, c.name));
+      else nm.textContent = c.name;
+      label.append(mk("span", "game-board-rank", `${rank}.`), face(c), nm);
       li.appendChild(label);
       const s = document.createElement("b");
       s.textContent = `${e.s}`.replace("-", "−");

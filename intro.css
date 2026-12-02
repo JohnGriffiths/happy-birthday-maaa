@@ -166,8 +166,8 @@
 .game-cheat b { display: inline-block; min-width: 3.4em; text-align: right; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
 #game-start:disabled { opacity: 0.5; cursor: default; }
 .game-board-note { margin: 0.4rem 0 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-.game-board { list-style: none; margin: 0; padding: 0; width: min(100%, 260px); }
-.game-board li { display: flex; justify-content: space-between; padding: 0.25rem 0.7rem; border-radius: 8px; }
+.game-board { list-style: none; margin: 0; padding: 0; width: min(100%, 440px); }
+.game-board li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.3rem 0.6rem; border-radius: 8px; }
 .game-board li.me { background: #fff; box-shadow: 0 0 0 2px var(--accent); }
 .ott-links[hidden] { display: none; }
 .game-name {
@@ -175,7 +175,6 @@
   font: inherit; font-size: 1.05rem; font-weight: 700; text-align: center; color: var(--ink);
 }
 .game-name:focus { outline: none; border-color: var(--accent); }
-.game-board li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 0.6rem; }
 
 /* Start screen (outside the play area, so the table has room) */
 .game-select { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
@@ -209,6 +208,12 @@
 .char-emoji img { display: block; width: 68px; height: 68px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 3px 8px rgba(90,30,60,.3); }
 @media (max-width: 380px) { .char { width: 84px; } .char-emoji img { width: 58px; height: 58px; } }
 .game-face { width: 1.7em; height: 1.7em; border-radius: 50%; vertical-align: middle; margin: 0 0.4em 0 0.3em; box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(90,30,60,.3); flex: none; }
-.game-board li span { display: flex; align-items: center; min-width: 0; }
+.game-board li > span { display: flex; align-items: center; min-width: 0; flex: 1; text-align: left; }
+.game-board-rank { flex: none; min-width: 1.4em; text-align: right; }
+.game-board-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.game-board-name > span, .game-board-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.game-board-name small { color: var(--muted); font-size: 0.72em; text-transform: uppercase; letter-spacing: 0.06em; }
+@media (max-width: 380px) { #game-over { padding-left: 8px; padding-right: 8px; } .game-board li { padding: 0.3rem 0.4rem; } }
+.game-board li b { flex: none; }
 .game-board li { align-items: center; }
 .game-error { padding: 1rem; color: #e0245e; font-weight: 700; }
