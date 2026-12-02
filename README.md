@@ -10,7 +10,7 @@ A birthday card, but make it a website.
 1. An envelope that opens when you tap it
 2. A cake with candles to blow out (tap them, or actually blow into the microphone), then confetti and the birthday song
 3. A handwritten-style letter that types itself out
-4. **Love It or Dodge It**: pick Maa, Paa or Braa, enter your name, and catch what that player loves while dodging what they don't. Scores go on a shared family leaderboard
+4. **Love It or Dodge It**: pick Maaa, Paaa or Braaa, enter your name, and catch what that player loves while dodging what they don't. Scores go on a shared family leaderboard
 5. An optional polaroid photo wall
 
 ## Personalise it

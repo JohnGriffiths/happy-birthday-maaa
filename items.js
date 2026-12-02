@@ -14,9 +14,9 @@ window.GAME = {
 
   // img is the head shown in the game; emoji is used on the leaderboard
   characters: [
-    { id: "maa", name: "Maa", emoji: "👑", img: "characters/maa.png" },
-    { id: "paa", name: "Paa", emoji: "🎩", img: "characters/paa.png" },
-    { id: "braa", name: "Braa", emoji: "🧢", img: "characters/braa.png" },
+    { id: "maa", name: "Maaa", emoji: "👑", img: "characters/maa.png" },
+    { id: "paa", name: "Paaa", emoji: "🎩", img: "characters/paa.png" },
+    { id: "braa", name: "Braaa", emoji: "🧢", img: "characters/braa.png" },
   ],
 
   items: [
@@ -45,14 +45,14 @@ window.GAME = {
     { id: "phonecam", label: "Phone Camera", emoji: "🤳", freq: 6, sound: "shutter",
       points: { maa: -2, paa: -2, braa: 0 } },
 
-    // ---- Paa's nemeses ----
+    // ---- Paaa's nemeses ----
     { id: "slugs", label: "Garden Slugs", emoji: "🐌", freq: 7, sound: "squelch",
       points: { maa: 0, paa: -4, braa: 0 } },
     { id: "existentialist", label: "Existentialist Philosopher", emoji: "🧐", freq: 5, sound: "doom",
       say: { lang: "fr-FR", words: ["L'enfer, c'est les autres !", "À quoi bon ?"] },
       points: { maa: 0, paa: -3, braa: 0 } },
 
-    // ---- Braa's nemeses ----
+    // ---- Braaa's nemeses ----
     { id: "beforenoon", label: "Before Noon", emoji: "⏰", freq: 9, sound: "alarm",
       points: { maa: 0, paa: 0, braa: -5 } },
     { id: "hairbrush", label: "Hairbrush", emoji: "🪮", freq: 8, sound: "brush",
