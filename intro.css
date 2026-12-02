@@ -205,3 +205,6 @@
   .game-table td.item { gap: 0.3rem; }
   .game-table td.item .e { font-size: 1.1rem; width: 1.3rem; }
 }
+.char { width: 96px; }
+.char-emoji img { display: block; width: 68px; height: 68px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 3px 8px rgba(90,30,60,.3); }
+@media (max-width: 380px) { .char { width: 84px; } .char-emoji img { width: 58px; height: 58px; } }

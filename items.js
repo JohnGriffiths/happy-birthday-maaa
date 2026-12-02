@@ -12,10 +12,11 @@ window.GAME = {
   title: "Love It or Dodge It",
   roundSeconds: 60,
 
+  // img is the head shown in the game; emoji is used on the leaderboard
   characters: [
-    { id: "maa", name: "Maa", emoji: "👑" },
-    { id: "paa", name: "Paa", emoji: "🎩" },
-    { id: "braa", name: "Braa", emoji: "🧢" },
+    { id: "maa", name: "Maa", emoji: "👑", img: "characters/maa.png" },
+    { id: "paa", name: "Paa", emoji: "🎩", img: "characters/paa.png" },
+    { id: "braa", name: "Braa", emoji: "🧢", img: "characters/braa.png" },
   ],
 
   items: [

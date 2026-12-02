@@ -105,6 +105,14 @@
     imgs[it.id] = im;
   }
 
+  const heads = {};
+  for (const c of chars) {
+    if (!c.img) continue;
+    const im = new Image();
+    im.src = c.img;
+    heads[c.id] = im;
+  }
+
   /* ---------------- State ---------------- */
   let W = 0, H = 0;
   let who = null, pool = [], poolWeight = 0;
@@ -225,8 +233,26 @@
     if (player) {
       cx.font = `54px ${EMOJI_FONT}`;
       cx.fillText("🧺", player.x, H - 50);
-      cx.font = `26px ${EMOJI_FONT}`;
-      cx.fillText(who.emoji, player.x, H - 82);
+      const head = heads[who.id];
+      if (head?.complete && head.naturalWidth) {
+        // The player's head pops out of the basket and bobs as it moves
+        const r = 23, hx = player.x + Math.sin(t * 9) * 1.5, hy = H - 86 + Math.sin(t * 6) * 2.5;
+        cx.save();
+        cx.translate(hx, hy);
+        cx.rotate((player.tx - player.x) * 0.004);
+        cx.beginPath();
+        cx.arc(0, 0, r + 3, 0, Math.PI * 2);
+        cx.fillStyle = "#fff";
+        cx.shadowColor = "rgba(90,30,60,.35)";
+        cx.shadowBlur = 6;
+        cx.fill();
+        cx.shadowBlur = 0;
+        cx.drawImage(head, -r, -r, r * 2, r * 2);
+        cx.restore();
+      } else {
+        cx.font = `26px ${EMOJI_FONT}`;
+        cx.fillText(who.emoji, player.x, H - 82);
+      }
       cx.font = "700 12px Fraunces, serif";
       cx.fillStyle = "#3a2230";
       cx.fillText(player.label, Math.max(40, Math.min(W - 40, player.x)), H - 13);
@@ -367,7 +393,13 @@
     b.className = "char";
     b.dataset.id = c.id;
     b.innerHTML = `<span class="char-emoji"></span><span class="char-name"></span>`;
-    b.firstChild.textContent = c.emoji;
+    if (c.img) {
+      const im = new Image();
+      im.src = c.img;
+      im.alt = "";
+      im.onerror = () => { b.firstChild.textContent = c.emoji; };
+      b.firstChild.appendChild(im);
+    } else b.firstChild.textContent = c.emoji;
     b.lastChild.textContent = c.name;
     b.addEventListener("click", () => choose(c));
     charWrap.appendChild(b);
