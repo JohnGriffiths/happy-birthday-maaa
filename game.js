@@ -1,25 +1,121 @@
-// Cake Catcher 3000: catch the good stuff, dodge the rest.
+// Cake Catcher 3000: pick a character, catch what they love, dodge what they don't.
+// All characters, items and points live in items.js.
 (() => {
   const C = window.CARD || {};
-  const G = C.game || {};
+  const G = window.GAME || {};
   const B = window.BDAY;
-  const good = G.good?.length ? G.good : [{ emoji: "🍰", label: "CAKE", points: 10 }];
-  const bad = G.bad?.length ? G.bad : [{ emoji: "🧾", label: "BILLS" }];
-  const shouts = G.shouts || ["NICE!"];
+  const S = window.SCORES;
   const $ = (s) => document.querySelector(s);
+  const chars = G.characters || [];
+  const allItems = G.items || [];
+  const shouts = G.shouts || ["NICE!"];
+  const ROUND = G.roundSeconds || 60;
+  const EMOJI_FONT = "system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
 
   if (G.title) $("#game-title").textContent = G.title;
   const cvs = $("#game");
   const cx = cvs.getContext("2d");
-  const overlay = $("#game-overlay");
-  const msg = $("#game-msg");
-  const msg2 = $("#game-msg2");
-  const startBtn = $("#game-start");
+  const selectScreen = $("#game-select");
+  const overScreen = $("#game-over");
 
-  let W = 0, H = 0, dpr = 1;
+  /* ---------------- Sounds (all synthesized) ---------------- */
+  const actx = () => B.audio();
+  function noise(dur, vol, { type = "lowpass", freq = 2000, q = 1, t0 = 0, sweepTo } = {}) {
+    const a = actx(), t = a.currentTime + t0;
+    const len = Math.max(1, Math.floor(a.sampleRate * dur));
+    const buf = a.createBuffer(1, len, a.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = a.createBufferSource();
+    src.buffer = buf;
+    const f = a.createBiquadFilter();
+    f.type = type;
+    f.frequency.setValueAtTime(freq, t);
+    if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
+    f.Q.value = q;
+    const g = a.createGain();
+    g.gain.value = vol;
+    src.connect(f).connect(g).connect(a.destination);
+    src.start(t);
+  }
+  function glide(f0, f1, dur, { type = "sine", vol = 0.15, t0 = 0 } = {}) {
+    const a = actx(), t = a.currentTime + t0;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(a.destination);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+  const note = (f, t0, dur, o) => B.tone(f, actx().currentTime + t0, dur, o);
+  const strum = (freqs, t0) => freqs.forEach((f, i) => note(f, t0 + i * 0.035, 0.5, { type: "triangle", vol: 0.13 }));
+
+  const SOUNDS = {
+    yum: () => { note(659, 0, 0.12, { type: "sine" }); note(988, 0.09, 0.25, { type: "sine" }); },
+    slurp: () => { glide(280, 900, 0.3, { type: "sine", vol: 0.14 }); noise(0.3, 0.06, { type: "bandpass", freq: 900, sweepTo: 2600, q: 4 }); },
+    snap: () => { note(1500, 0, 0.03, { type: "square", vol: 0.1 }); note(2100, 0.07, 0.04, { type: "square", vol: 0.1 }); },
+    shutter: () => { noise(0.05, 0.3, { type: "highpass", freq: 2500 }); noise(0.07, 0.25, { type: "highpass", freq: 1800, t0: 0.09 }); },
+    photodump: () => { for (let i = 0; i < 4; i++) noise(0.045, 0.22, { type: "highpass", freq: 2500, t0: i * 0.085 }); note(1319, 0.36, 0.3, { type: "sine", vol: 0.1 }); },
+    vroom: () => { noise(0.5, 0.2, { type: "bandpass", freq: 300, sweepTo: 2500, q: 2 }); note(440, 0.3, 0.1, { type: "square", vol: 0.06 }); note(440, 0.45, 0.16, { type: "square", vol: 0.06 }); },
+    page: () => noise(0.22, 0.2, { type: "highpass", freq: 3000, sweepTo: 6000 }),
+    // Two jazzy ukulele chords: Cmaj7 then A7 (strings G C E A)
+    uke: () => { strum([392, 261.6, 329.6, 493.9], 0); strum([392, 277.2, 329.6, 440], 0.22); },
+    clapper: () => { noise(0.04, 0.45, { type: "bandpass", freq: 1800, q: 1.5 }); note(180, 0, 0.05, { type: "square", vol: 0.12 }); },
+    woof: () => {
+      [0, 0.22].forEach((t0) => {
+        glide(230, 95, 0.16, { type: "sawtooth", vol: 0.22, t0 });
+        noise(0.14, 0.18, { type: "lowpass", freq: 700, t0 });
+      });
+    },
+    squelch: () => { glide(420, 70, 0.35, { type: "sine", vol: 0.18 }); glide(180, 520, 0.12, { type: "sine", vol: 0.1, t0: 0.12 }); noise(0.3, 0.1, { type: "lowpass", freq: 500 }); },
+    doom: () => { note(110, 0, 0.7, { type: "sawtooth", vol: 0.1 }); note(130.8, 0, 0.7, { type: "sawtooth", vol: 0.08 }); note(155.6, 0, 0.7, { type: "sine", vol: 0.1 }); },
+    alarm: () => { for (let i = 0; i < 4; i++) note(1976, i * 0.11, 0.06, { type: "square", vol: 0.09 }); },
+    brush: () => { for (let i = 0; i < 3; i++) noise(0.1, 0.22, { type: "bandpass", freq: 2600, sweepTo: 1200, q: 3, t0: i * 0.12 }); },
+    blip: () => note(700, 0, 0.1, { type: "sine" }),
+  };
+
+  function speak(say) {
+    if (!say || !window.speechSynthesis) return null;
+    const words = say.words[(Math.random() * say.words.length) | 0];
+    try {
+      const u = new SpeechSynthesisUtterance(words);
+      u.lang = say.lang || "en-GB";
+      u.rate = 1.15;
+      u.pitch = 1.1;
+      u.volume = 1;
+      const v = speechSynthesis.getVoices().find((x) => x.lang?.replace("_", "-").startsWith(u.lang.slice(0, 2)));
+      if (v) u.voice = v;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch {}
+    return words;
+  }
+  window.speechSynthesis?.getVoices(); // nudge voices to load early
+
+  /* ---------------- Images (optional img: per item) ---------------- */
+  const imgs = {};
+  for (const it of allItems) {
+    if (!it.img) continue;
+    const im = new Image();
+    im.src = it.img;
+    imgs[it.id] = im;
+  }
+
+  /* ---------------- State ---------------- */
+  let W = 0, H = 0;
+  let who = null, pool = [], poolWeight = 0;
+  let running = false, raf = 0, last = 0;
+  let player, items, pops, score, t, spawnIn, shoutAt, shoutIx, shake, tally;
+  const keys = {};
+
   function resize() {
-    dpr = devicePixelRatio || 1;
+    const dpr = devicePixelRatio || 1;
     const r = cvs.getBoundingClientRect();
+    if (!r.width) return;
     W = r.width;
     H = r.height;
     cvs.width = W * dpr;
@@ -28,55 +124,59 @@
     if (!running) draw();
   }
   addEventListener("resize", resize);
+  new ResizeObserver(resize).observe(cvs);
 
-  const best = () => { try { return +localStorage.getItem("cc3000-best") || 0; } catch { return 0; } };
-  const setBest = (v) => { try { localStorage.setItem("cc3000-best", v); } catch {} };
-
-  let running = false, raf = 0, last = 0;
-  let player, items, pops, score, lives, t, spawnIn, shoutAt, shake, combo, boost;
-  const keys = {};
-
-  function reset() {
-    player = { x: W / 2, tx: W / 2, w: 70 };
-    items = [];
-    pops = [];
-    score = 0;
-    lives = 3;
-    t = 0;
-    spawnIn = 0;
-    shoutAt = 100;
-    shake = 0;
-    combo = 0;
-    boost = 0;
+  function pick() {
+    let r = Math.random() * poolWeight;
+    for (const it of pool) if ((r -= it.freq) <= 0) return it;
+    return pool[pool.length - 1];
   }
 
   function spawn() {
-    const level = 1 + t / 20; // ramps up over time
-    const isBad = Math.random() < Math.min(0.45, 0.22 + t / 200);
-    const isStar = !isBad && Math.random() < 0.04;
-    const kind = isStar ? { emoji: "🌟", label: "DOUBLE POINTS", points: 0, star: true } : isBad ? bad[(Math.random() * bad.length) | 0] : good[(Math.random() * good.length) | 0];
+    const base = pick();
+    const speedUp = 1 + (t / ROUND) * 1.1;
     items.push({
-      ...kind,
-      bad: isBad,
-      x: 24 + Math.random() * (W - 48),
-      y: -30,
-      vy: (90 + Math.random() * 60) * level,
+      base,
+      pts: base.points[who.id],
+      x: 26 + Math.random() * (W - 52),
+      y: -34,
+      vy: (95 + Math.random() * 70) * speedUp,
       wob: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 3,
+      spin: (Math.random() - 0.5) * 2.4,
       r: 0,
     });
-    spawnIn = Math.max(0.28, 0.9 - t / 60) * (0.6 + Math.random() * 0.8);
+    spawnIn = Math.max(0.3, 0.85 - (t / ROUND) * 0.5) * (0.6 + Math.random() * 0.8);
   }
 
-  function pop(x, y, text, color, big = false) {
-    pops.push({ x, y, text, color, life: 1, big });
+  const pop = (x, y, text, color, big = false) => pops.push({ x, y, text, color, life: 1, big });
+
+  function caught(it) {
+    const { base, pts } = it;
+    const py = H - 50;
+    score += pts;
+    tally[base.id] = (tally[base.id] || 0) + 1;
+    (SOUNDS[base.sound] || SOUNDS.blip)();
+    const said = speak(base.say);
+    if (pts < 0) {
+      shake = 0.3;
+      navigator.vibrate?.(90);
+      pop(it.x, py - 44, `${pts} ${base.label}!`.replace("-", "−"), "#e0245e", true);
+    } else {
+      pop(it.x, py - 44, `+${pts} ${base.label}`, "#12876f");
+    }
+    if (said) pop(W / 2, H * 0.3, said, "#111", true);
+    if (score >= shoutAt) {
+      pop(W / 2, H * 0.42, shouts[Math.min(shouts.length - 1, shoutIx++)], "#ff4f81", true);
+      const r = cvs.getBoundingClientRect();
+      B.confetti(60, r.left + W / 2, r.top + H / 3);
+      shoutAt += 25 + shoutIx * 10;
+    }
   }
 
   function step(dt) {
     t += dt;
-    if (boost > 0) boost -= dt;
-    // Movement
-    const sp = 520;
+    if (t >= ROUND) return gameOver();
+    const sp = 540;
     if (keys.ArrowLeft || keys.a) player.tx -= sp * dt;
     if (keys.ArrowRight || keys.d) player.tx += sp * dt;
     player.tx = Math.max(player.w / 2, Math.min(W - player.w / 2, player.tx));
@@ -91,103 +191,77 @@
       it.wob += dt * 3;
       it.r += it.spin * dt;
       it.x = Math.max(20, Math.min(W - 20, it.x + Math.sin(it.wob) * 0.6));
-      if (!it.done && it.y > py - 22 && it.y < py + 18 && Math.abs(it.x - player.x) < player.w / 2 + 14) {
+      const reach = player.w / 2 + 12 * (it.base.size || 1);
+      if (!it.done && it.y > py - 24 && it.y < py + 18 && Math.abs(it.x - player.x) < reach) {
         it.done = true;
-        if (it.bad) {
-          lives--;
-          combo = 0;
-          shake = 0.35;
-          pop(it.x, py - 40, `OH NO, ${it.label}!`, "#e0245e", true);
-          B.tone(160, B.audio().currentTime, 0.35, { type: "sawtooth", vol: 0.12 });
-          B.tone(110, B.audio().currentTime + 0.12, 0.4, { type: "sawtooth", vol: 0.12 });
-          navigator.vibrate?.(120);
-          if (lives <= 0) return gameOver();
-        } else if (it.star) {
-          boost = 6;
-          pop(it.x, py - 40, "DOUBLE POINTS!!", "#ffb627", true);
-          B.sparkle();
-        } else {
-          combo++;
-          const pts = it.points * (boost > 0 ? 2 : 1) * (combo >= 10 ? 2 : 1);
-          score += pts;
-          pop(it.x, py - 40, `+${pts} ${it.label}!`, "#1a9e83");
-          B.tone(520 + Math.min(combo, 20) * 30, B.audio().currentTime, 0.12, { type: "sine", vol: 0.12 });
-          if (combo === 10) pop(W / 2, H / 3, "COMBO ×2!!", "#7b2ff7", true);
-          if (score >= shoutAt) {
-            const s = shouts[Math.min(shouts.length - 1, Math.floor(Math.log2(shoutAt / 100)))];
-            pop(W / 2, H / 2.6, s, "#ff4f81", true);
-            const r = cvs.getBoundingClientRect();
-            B.confetti(60, r.left + W / 2, r.top + H / 3);
-            shoutAt *= 2;
-          }
-        }
+        caught(it);
       }
     }
-    items = items.filter((it) => !it.done && it.y < H + 40);
-    for (const p of pops) { p.life -= dt * (p.big ? 0.7 : 1.3); p.y -= dt * 50; }
+    items = items.filter((it) => !it.done && it.y < H + 50);
+    for (const p of pops) { p.life -= dt * (p.big ? 0.75 : 1.3); p.y -= dt * 48; }
     pops = pops.filter((p) => p.life > 0);
     if (shake > 0) shake -= dt;
   }
 
   function draw() {
+    if (!W) return;
     cx.clearRect(0, 0, W, H);
     cx.save();
-    if (shake > 0) cx.translate((Math.random() - 0.5) * 14 * shake * 3, (Math.random() - 0.5) * 14 * shake * 3);
-    // Ground
+    if (shake > 0) cx.translate((Math.random() - 0.5) * 40 * shake, (Math.random() - 0.5) * 40 * shake);
     cx.fillStyle = "#c9f2b8";
     cx.fillRect(0, H - 24, W, 24);
-    if (boost > 0) {
-      cx.fillStyle = `rgba(255, 182, 39, ${0.15 + Math.sin(t * 12) * 0.08})`;
-      cx.fillRect(0, 0, W, H);
-    }
     cx.textAlign = "center";
     cx.textBaseline = "middle";
-    // Items
-    cx.font = "34px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif";
     for (const it of items || []) {
+      const sz = 34 * (it.base.size || 1);
       cx.save();
       cx.translate(it.x, it.y);
       cx.rotate(it.r);
-      cx.fillText(it.emoji, 0, 0);
+      const im = imgs[it.base.id];
+      if (im?.complete && im.naturalWidth) cx.drawImage(im, -sz * 0.65, -sz * 0.65, sz * 1.3, sz * 1.3);
+      else { cx.font = `${sz}px ${EMOJI_FONT}`; cx.fillText(it.base.emoji, 0, 0); }
       cx.restore();
     }
-    // Player
     if (player) {
-      cx.font = "54px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif";
-      cx.fillText(G.player || "🧺", player.x, H - 50);
-      if (C.name) {
-        cx.font = "700 12px Fraunces, serif";
-        cx.fillStyle = "#3a2230";
-        cx.fillText(C.name.toUpperCase(), player.x, H - 14);
-      }
+      cx.font = `54px ${EMOJI_FONT}`;
+      cx.fillText("🧺", player.x, H - 50);
+      cx.font = `26px ${EMOJI_FONT}`;
+      cx.fillText(who.emoji, player.x, H - 82);
+      cx.font = "700 12px Fraunces, serif";
+      cx.fillStyle = "#3a2230";
+      cx.fillText(who.name.toUpperCase(), player.x, H - 13);
     }
-    // Pops
     for (const p of pops || []) {
-      cx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.5));
-      cx.font = `900 ${p.big ? 26 + (1 - p.life) * 10 : 16}px Fraunces, serif`;
+      cx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
+      let px = p.big ? 22 + (1 - p.life) * 8 : 15;
+      const font = (n) => `900 ${n}px Fraunces, 'Hiragino Sans', 'Noto Sans JP', serif`;
+      cx.font = font(px);
+      let tw = cx.measureText(p.text).width;
+      if (tw > W - 16) { px *= (W - 16) / tw; cx.font = font(px); tw = W - 16; }
+      const x = Math.max(tw / 2 + 8, Math.min(W - tw / 2 - 8, p.x));
       cx.lineWidth = 4;
       cx.strokeStyle = "#fff";
-      cx.strokeText(p.text, p.x, p.y);
+      cx.strokeText(p.text, x, p.y);
       cx.fillStyle = p.color;
-      cx.fillText(p.text, p.x, p.y);
+      cx.fillText(p.text, x, p.y);
       cx.globalAlpha = 1;
     }
     cx.restore();
-    // HUD
     if (running) {
+      // Time bar
+      const left = Math.max(0, 1 - t / ROUND);
+      cx.fillStyle = "rgba(58,34,48,.12)";
+      cx.fillRect(0, 0, W, 6);
+      cx.fillStyle = left < 0.17 ? "#e0245e" : "#ff4f81";
+      cx.fillRect(0, 0, W * left, 6);
       cx.textAlign = "left";
-      cx.font = "900 20px Fraunces, serif";
-      cx.fillStyle = "#3a2230";
-      cx.fillText(`${score}`, 14, 22);
+      cx.font = "900 22px Fraunces, serif";
+      cx.fillStyle = score < 0 ? "#e0245e" : "#3a2230";
+      cx.fillText(`${score}`.replace("-", "−"), 14, 28);
       cx.textAlign = "right";
-      cx.font = "20px system-ui, 'Apple Color Emoji', sans-serif";
-      cx.fillText("❤️".repeat(lives) + "🖤".repeat(3 - lives), W - 12, 22);
-      if (combo >= 3) {
-        cx.textAlign = "left";
-        cx.font = "700 13px Fraunces, serif";
-        cx.fillStyle = "#7b2ff7";
-        cx.fillText(`combo ${combo}`, 14, 44);
-      }
+      cx.font = "700 16px Fraunces, serif";
+      cx.fillStyle = "#3a2230";
+      cx.fillText(`${Math.ceil(ROUND - t)}s`, W - 12, 28);
     }
   }
 
@@ -201,42 +275,123 @@
   }
 
   function start() {
+    if (!who) return;
     resize();
-    reset();
-    B.audio().resume();
-    overlay.hidden = true;
+    player = { x: W / 2, tx: W / 2, w: 70 };
+    items = [];
+    pops = [];
+    tally = {};
+    score = 0;
+    t = 0;
+    spawnIn = 0.3;
+    shoutAt = 25;
+    shoutIx = 0;
+    shake = 0;
+    actx().resume();
+    selectScreen.hidden = true;
+    overScreen.hidden = true;
     running = true;
     last = performance.now();
     raf = requestAnimationFrame(loop);
   }
 
+  /* ---------------- Character select ---------------- */
+  const charWrap = $("#game-chars");
+  const cheat = $("#game-cheat");
+  const startBtn = $("#game-start");
+  const line = (label, list) => {
+    const p = document.createElement("p");
+    const b = document.createElement("b");
+    b.textContent = label;
+    p.append(b, " ", list.map((i) => i.emoji).join(" "));
+    p.title = list.map((i) => i.label).join(", ");
+    return p;
+  };
+  function choose(c) {
+    who = c;
+    pool = allItems.filter((i) => i.points?.[c.id]);
+    poolWeight = pool.reduce((s, i) => s + i.freq, 0);
+    charWrap.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.id === c.id));
+    cheat.replaceChildren(
+      line("Catch", pool.filter((i) => i.points[c.id] > 0)),
+      line("Dodge", pool.filter((i) => i.points[c.id] < 0)),
+    );
+    startBtn.disabled = false;
+    startBtn.textContent = `Play as ${c.name}`;
+    SOUNDS.blip();
+  }
+  for (const c of chars) {
+    const b = document.createElement("button");
+    b.className = "char";
+    b.dataset.id = c.id;
+    b.innerHTML = `<span class="char-emoji"></span><span class="char-name"></span>`;
+    b.firstChild.textContent = c.emoji;
+    b.lastChild.textContent = c.name;
+    b.addEventListener("click", () => choose(c));
+    charWrap.appendChild(b);
+  }
+  startBtn.addEventListener("click", start);
+  $("#game-again").addEventListener("click", start);
+  $("#game-change").addEventListener("click", () => {
+    overScreen.hidden = true;
+    selectScreen.hidden = false;
+  });
+
+  /* ---------------- Game over + leaderboard ---------------- */
   const RANKS = [
+    [-Infinity, "Needs a Lie Down"],
     [0, "Cake Apprentice"],
-    [100, "Snack Sergeant"],
-    [250, "Professor of Parties"],
-    [500, "Duchess of Dessert"],
-    [900, "Supreme Birthday Overlord"],
-    [1500, "A Literal Legend"],
+    [30, "Snack Sergeant"],
+    [60, "Professor of Parties"],
+    [90, "Dessert Royalty"],
+    [120, "Supreme Birthday Overlord"],
+    [160, "A Literal Legend"],
   ];
-  function gameOver() {
+  const charOf = (id) => chars.find((c) => c.id === id) || { emoji: "❓", name: id };
+
+  function renderBoard(list, mine, shared) {
+    const ol = $("#game-board");
+    ol.replaceChildren();
+    const top = list.slice(0, 5);
+    if (mine && !top.includes(mine)) top.push(mine);
+    for (const e of top) {
+      const li = document.createElement("li");
+      const c = charOf(e.c);
+      const rank = list.indexOf(e) + 1;
+      li.textContent = `${rank}. ${c.emoji} ${c.name}`;
+      const s = document.createElement("b");
+      s.textContent = `${e.s}`.replace("-", "−");
+      li.appendChild(s);
+      if (e === mine) li.classList.add("me");
+      ol.appendChild(li);
+    }
+    $("#game-board-note").textContent = shared ? "Family leaderboard" : S.enabled ? "Leaderboard (offline: this device only)" : "Leaderboard (this device)";
+  }
+
+  async function gameOver() {
     running = false;
     cancelAnimationFrame(raf);
+    items = [];
     draw();
     const rank = RANKS.filter(([s]) => score >= s).pop()[1];
-    const prev = best();
-    const isBest = score > prev;
-    if (isBest) setBest(score);
-    msg.textContent = `${score} points!`;
-    msg2.textContent = `Rank: ${rank}. ${isBest && prev ? "NEW HIGH SCORE! 🏆" : `Best: ${Math.max(prev, score)}`}`;
-    startBtn.textContent = "Again!";
-    overlay.hidden = false;
-    if (isBest) {
+    $("#game-score").textContent = `${score} points!`.replace("-", "−");
+    $("#game-rank").textContent = `${who.emoji} ${who.name}: ${rank}`;
+    overScreen.hidden = false;
+    const entry = { c: who.id, s: score, t: Date.now() };
+    const before = S.load ? (await S.load()).list : [];
+    renderBoard([...before, entry].sort((a, b) => b.s - a.s), entry, false);
+    const { list, shared } = await S.submit(entry);
+    const mine = list.find((e) => e.c === entry.c && e.s === entry.s && e.t === entry.t);
+    renderBoard(list, mine, shared);
+    if (mine && list[0] === mine && score > 0) {
       const r = cvs.getBoundingClientRect();
-      B.confetti(150, r.left + W / 2, r.top + H / 2);
+      B.confetti(160, r.left + W / 2, r.top + H / 2);
+      B.sparkle();
+      $("#game-rank").textContent += " 🏆 TOP SCORE!";
     }
   }
 
-  // Controls
+  /* ---------------- Controls ---------------- */
   const toX = (e) => e.clientX - cvs.getBoundingClientRect().left;
   cvs.addEventListener("pointerdown", (e) => { if (running) player.tx = toX(e); });
   cvs.addEventListener("pointermove", (e) => { if (running && (e.pointerType === "mouse" || e.buttons)) player.tx = toX(e); });
@@ -246,13 +401,7 @@
     keys[e.key] = true;
   });
   addEventListener("keyup", (e) => (keys[e.key] = false));
-  startBtn.addEventListener("click", start);
 
-  const goodList = good.map((g) => g.emoji).join(" ");
-  const badList = bad.map((b) => b.emoji).join(" ");
-  msg2.innerHTML = "";
-  msg2.append(`Catch ${goodList}`, document.createElement("br"), `Avoid ${badList}`);
-
-  // Size once the card becomes visible
-  new ResizeObserver(resize).observe(cvs);
+  // Test hook
+  window.__game = { state: () => ({ running, score, t, who: who?.id }), end: () => { t = ROUND; } };
 })();

@@ -84,13 +84,24 @@
     <!-- 5½. Game -->
     <section class="panel game-panel">
       <h2 id="game-title">Cake Catcher 3000</h2>
-      <p class="muted" id="game-sub">Catch the good stuff. Dodge the rest. Drag, tap or use the arrow keys.</p>
+      <p class="muted" id="game-sub">Pick a player, catch what they love, dodge what they don't. Drag, tap or use the arrow keys.</p>
       <div class="game-wrap" id="game-wrap">
         <canvas id="game" aria-label="Catching game"></canvas>
-        <div class="game-overlay" id="game-overlay">
-          <p class="game-big" id="game-msg">Ready?</p>
-          <p class="game-small" id="game-msg2"></p>
-          <button class="btn" id="game-start">Play</button>
+        <div class="game-overlay" id="game-select">
+          <p class="game-big">Who's playing?</p>
+          <div class="game-chars" id="game-chars"></div>
+          <div class="game-cheat" id="game-cheat"><p>Everyone likes (and loathes) different things.</p></div>
+          <button class="btn" id="game-start" disabled>Pick a player</button>
+        </div>
+        <div class="game-overlay" id="game-over" hidden>
+          <p class="game-big" id="game-score"></p>
+          <p class="game-small" id="game-rank"></p>
+          <p class="game-board-note" id="game-board-note"></p>
+          <ol class="game-board" id="game-board"></ol>
+          <div class="row">
+            <button class="btn" id="game-again">Again!</button>
+            <button class="btn ghost" id="game-change">Change player</button>
+          </div>
         </div>
       </div>
     </section>
@@ -110,6 +121,8 @@
   <script src="config.js"></script>
   <script src="app.js"></script>
   <script src="intro.js"></script>
+  <script src="items.js"></script>
+  <script src="scores.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

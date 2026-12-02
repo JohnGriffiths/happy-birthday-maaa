@@ -62,26 +62,5 @@ window.CARD = {
     ],
   },
 
-  // ---------- The game ----------
-  game: {
-    title: "Cake Catcher 3000",
-    player: "🧺",
-    // Good things: catch these
-    good: [
-      { emoji: "🍰", label: "CAKE", points: 10 },
-      { emoji: "☕", label: "TEA", points: 5 },
-      { emoji: "🌷", label: "FLOWERS", points: 5 },
-      { emoji: "🎁", label: "PRESENT", points: 15 },
-      { emoji: "💌", label: "A CALL FROM YOUR KID", points: 25 },
-    ],
-    // Bad things: catching one costs a heart
-    bad: [
-      { emoji: "🧾", label: "BILLS" },
-      { emoji: "🕷️", label: "SPIDER" },
-      { emoji: "⏰", label: "ALARM CLOCK" },
-      { emoji: "🧦", label: "LOST SOCK" },
-    ],
-    // Shouted at score milestones
-    shouts: ["NICE!", "WOW!", "UNSTOPPABLE!", "LEGENDARY!", "BIRTHDAY GOD MODE!", "SOMEONE CALL THE NEWS!"],
-  },
+  // The game (characters, items, points) is configured in items.js
 };

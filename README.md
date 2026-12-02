@@ -16,7 +16,9 @@ A birthday card, but make it a website.
 
 ## Personalise it
 
-Everything is in **`config.js`**: her name, the sign-off, number of candles, the message, the reasons, the photos, the intro text and the game items.
+Everything is in **`config.js`**: her name, the sign-off, number of candles, the message, the reasons, the photos and the intro text.
+
+The game lives in **`items.js`**: the three characters, every falling item (emoji or image, sound, how often it falls) and its points from -5 to +5 for each character. A 0 means that item never falls for that character.
 
 For photos, drop images into `photos/` and list them in `config.js`:
 
