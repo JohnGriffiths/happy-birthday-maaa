@@ -42,7 +42,7 @@ window.GAME = {
     // ---- Paaa's nemeses ----
     { id: "slugs", label: "Garden Slugs", emoji: "🐌", sound: "squelch" },
     { id: "existentialist", label: "Existentialist Philosopher", emoji: "🧐", sound: "doom",
-      say: { lang: "fr-FR", words: ["L'enfer, c'est les autres !", "À quoi bon ?"] } },
+      say: { lang: "fr-FR", words: ["L'enfer, c'est les autres !", "À quoi bon ?", "L'existence précède l'essence.", "Sacré bleu !"] } },
 
     // ---- Braaa's nemeses ----
     { id: "beforenoon", label: "Before Noon", emoji: "⏰", sound: "alarm" },
