@@ -474,10 +474,12 @@
     return im;
   };
 
-  function renderBoard(list, mine, shared) {
-    const ol = $("#game-board");
+  const BOARD_SIZE = 10;
+  const boardNote = (shared) => shared ? "Family leaderboard" : S.enabled ? "Leaderboard (offline: this device only)" : "Leaderboard (this device)";
+  function renderBoard(list, mine, shared, ol = $("#game-board"), note = $("#game-board-note")) {
     ol.replaceChildren();
-    const top = list.slice(0, 5);
+    if (!list.length) ol.append(mk("li", "game-board-empty", "No scores yet. Be the first!"));
+    const top = list.slice(0, BOARD_SIZE);
     if (mine && !top.includes(mine)) top.push(mine);
     for (const e of top) {
       const li = document.createElement("li");
@@ -495,8 +497,11 @@
       if (e === mine) li.classList.add("me");
       ol.appendChild(li);
     }
-    $("#game-board-note").textContent = shared ? "Family leaderboard" : S.enabled ? "Leaderboard (offline: this device only)" : "Leaderboard (this device)";
+    note.textContent = boardNote(shared);
   }
+  // The leaderboard beside the Play button on the start screen
+  const startBoard = (list, shared, mine) => renderBoard(list, mine, shared, $("#start-board"), $("#start-board-note"));
+  S.load().then(({ list, shared }) => startBoard(list, shared));
 
   async function gameOver() {
     running = false;
@@ -513,6 +518,7 @@
     const { list, shared } = await S.submit(entry);
     const mine = list.find((e) => e.c === entry.c && e.s === entry.s && e.t === entry.t);
     renderBoard(list, mine, shared);
+    startBoard(list, shared, mine);
     if (mine && list[0] === mine && score > 0) {
       const r = cvs.getBoundingClientRect();
       B.confetti(160, r.left + W / 2, r.top + H / 2);

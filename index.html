@@ -84,19 +84,27 @@
         <p class="game-step">3. How scoring works</p>
         <div class="game-table-wrap"><table class="game-table" id="game-table"></table></div>
         <p class="game-hint">Points per catch. A dash means it doesn't fall for that player. 60 seconds per round. Drag, tap or use the arrow keys.</p>
-        <button class="btn" id="game-start" disabled>Pick a player</button>
+        <div class="game-launch">
+          <div class="game-launch-board">
+            <p class="game-board-note" id="start-board-note">Family leaderboard</p>
+            <ol class="game-board" id="start-board"><li class="game-board-empty">Loading scores…</li></ol>
+          </div>
+          <div class="game-launch-go">
+            <button class="btn" id="game-start" disabled>Pick a player</button>
+          </div>
+        </div>
       </div>
       <div class="game-wrap" id="game-wrap" hidden>
         <canvas id="game" aria-label="Catching game"></canvas>
         <div class="game-overlay" id="game-over" hidden>
           <p class="game-big" id="game-score"></p>
           <p class="game-small" id="game-rank"></p>
-          <p class="game-board-note" id="game-board-note"></p>
-          <ol class="game-board" id="game-board"></ol>
           <div class="row">
             <button class="btn" id="game-again">Again!</button>
             <button class="btn ghost" id="game-change">Change player</button>
           </div>
+          <p class="game-board-note" id="game-board-note"></p>
+          <ol class="game-board" id="game-board"></ol>
         </div>
       </div>
     </section>

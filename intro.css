@@ -218,3 +218,25 @@
 .game-board li { align-items: center; }
 .game-error { padding: 1rem; color: #e0245e; font-weight: 700; }
 .game-table td.item .e img { width: 1.5em; height: 1.5em; display: block; margin: 0 auto; }
+
+/* Leaderboard + Play button on the start screen */
+.game-launch {
+  width: 100%; max-width: 520px; margin-top: 1rem; padding: 1rem; border-radius: 18px;
+  background: #fff; box-shadow: 0 6px 18px -10px rgba(90,30,60,.35);
+  display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+}
+.game-launch-board { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.game-launch .game-board-note { margin-top: 0; margin-bottom: 0.3rem; }
+.game-launch .game-board { width: 100%; }
+.game-board-empty { justify-content: center !important; color: var(--muted); font-style: italic; padding: 0.6rem !important; }
+@media (min-width: 640px) {
+  .game-launch { flex-direction: row; align-items: center; gap: 1.2rem; }
+  .game-launch-board { flex: 1; }
+  .game-launch-go { flex: none; }
+}
+/* Game-over list: compact so ten rows fit in the play area */
+#game-over .game-board li { padding-top: 0.12rem; padding-bottom: 0.12rem; }
+#game-over .game-face { width: 1.45em; height: 1.45em; }
+#game-over { gap: 0.4rem; }
+#game-over .row { margin: 0.2rem 0 0.3rem; }
+#game-over .btn { padding: 0.65rem 1.2rem; }
