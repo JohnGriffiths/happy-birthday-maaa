@@ -5,7 +5,8 @@
 // An item's `label` must match its row name in that table.
 //
 // Each item has:
-//   emoji   what it looks like (or use  img: "items/slug.png"  for a picture)
+//   emoji   what it looks like
+//   img     optional picture used instead of the emoji (e.g. "items/beret.svg")
 //   size    optional scale, 1 = normal
 //   sound   what plays when it's caught: a name from the SOUNDS list in game.js
 //           ("none" for silence, e.g. when the item speaks instead)
@@ -38,7 +39,7 @@ window.GAME = {
       say: { lang: "ja-JP", voice: "male", pitch: 0.9, words: ["カット！", "アクション！", "よーい、スタート！"] } },
     { id: "bigdogs", label: "Big Dogs", emoji: "🐕", size: 1.6, sound: "woof" },
     { id: "phonecam", label: "Phone Camera", emoji: "🤳", sound: "shutter" },
-    { id: "existentialist", label: "Existentialist Philosopher", emoji: "🧐", sound: "doom",
+    { id: "existentialist", label: "Existentialist Philosopher", emoji: "🧐", img: "items/beret.svg", size: 1.2, sound: "doom",
       say: { lang: "fr-FR", voice: "male", pitch: 0.9, words: ["L'enfer, c'est les autres !", "À quoi bon ?", "L'existence précède l'essence.", "Sacré bleu !"] } },
 
     // ---- Paaa's nemeses ----

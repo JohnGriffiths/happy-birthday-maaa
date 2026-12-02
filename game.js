@@ -383,7 +383,15 @@
     for (const it of [...allItems].sort((a, b) => total(b) - total(a))) {
       const tr = mk("tr");
       const td = mk("td", "item");
-      td.append(mk("span", "e", it.emoji), mk("span", null, it.label));
+      const pic = mk("span", "e");
+      if (it.img) {
+        const im = mk("img");
+        im.src = it.img;
+        im.alt = "";
+        im.onerror = () => { pic.textContent = it.emoji; };
+        pic.append(im);
+      } else pic.textContent = it.emoji;
+      td.append(pic, mk("span", null, it.label));
       tr.append(td);
       for (const c of chars) {
         const v = it.points?.[c.id] || 0;

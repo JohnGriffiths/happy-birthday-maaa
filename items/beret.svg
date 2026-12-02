@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- A classic black French beret, tilted, with its little stalk -->
+  <g transform="rotate(-12 64 70)">
+    <ellipse cx="64" cy="94" rx="40" ry="8" fill="#141414"/>
+    <path d="M14 78 C 8 48, 40 30, 70 32 C 104 34, 124 54, 114 76 C 108 88, 90 92, 64 92 C 38 92, 18 90, 14 78 Z" fill="#232323"/>
+    <path d="M30 56 C 44 42, 74 38, 96 48" fill="none" stroke="#3d3d3d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 84 C 40 92, 90 94, 110 82" fill="none" stroke="#0b0b0b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M68 33 C 69 26, 72 22, 77 20" fill="none" stroke="#232323" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -217,3 +217,4 @@
 .game-board li b { flex: none; }
 .game-board li { align-items: center; }
 .game-error { padding: 1rem; color: #e0245e; font-weight: 700; }
+.game-table td.item .e img { width: 1.5em; height: 1.5em; display: block; margin: 0 auto; }
